@@ -53,6 +53,8 @@ A pattern that reuses the binding name in an `if let` or `while let` chain hides
 
 ## Limits
 
+A guarded match arm such as `shared if shared > 0 => shared` binds an ordinary identifier.
+
 - One lock per statement: a statement (or block tail, or `if` / `while` condition) with one access locks for it; one with more takes one guard for the whole statement. Nothing is atomic across statements: use `with` / `with_mut`.
 - The handle is picked by syntax. A read-only binding is a plain `Arc`, so a user `&mut self` method on it fails with "cannot borrow data in an `Arc` as mutable"; write `s.lock().m()`.
 - Only `shared` bindings are tracked: parameters and fields typed `shared T`, and clones bound under another name, call `lock()` or `with` by hand.
